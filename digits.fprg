@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.18">
+  <attributes>
+    <attribute name="name" value="Цифры числа"/>
+    <attribute name="authors" value=""/>
+    <attribute name="about" value="Подсчёт цифр, суммы, обратного числа и проверка палиндрома. Ввод -1 завершает программу."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+      <declare name="n, temp, digit, count, sum, reverse, original" type="Integer" array="False" size=""/>
+      <output expression="&quot;Введите целое число (-1 для выхода):&quot;" newline="True"/>
+      <input variable="n"/>
+      <while expression="n != -1">
+        <if expression="n &lt; 0">
+          <then>
+            <output expression="&quot;Только неотрицательные числа&quot;" newline="True"/>
+          </then>
+          <else>
+            <assign variable="original" expression="n"/>
+            <assign variable="temp" expression="n"/>
+            <assign variable="count" expression="0"/>
+            <assign variable="sum" expression="0"/>
+            <assign variable="reverse" expression="0"/>
+            <if expression="temp = 0">
+              <then>
+                <assign variable="count" expression="1"/>
+              </then>
+              <else>
+                <while expression="temp &gt; 0">
+                  <assign variable="digit" expression="temp mod 10"/>
+                  <assign variable="count" expression="count + 1"/>
+                  <assign variable="sum" expression="sum + digit"/>
+                  <assign variable="reverse" expression="reverse * 10 + digit"/>
+                  <assign variable="temp" expression="Int(temp / 10)"/>
+                </while>
+              </else>
+            </if>
+            <if expression="original = 0">
+              <then>
+                <assign variable="sum" expression="0"/>
+                <assign variable="reverse" expression="0"/>
+              </then>
+            </if>
+            <if expression="original = reverse">
+              <then>
+                <output expression="&quot;Цифр: &quot; &amp; ToString(count) &amp; &quot;, сумма: &quot; &amp; ToString(sum) &amp; &quot;, наоборот: &quot; &amp; ToString(reverse) &amp; &quot;, палиндром&quot;" newline="True"/>
+              </then>
+              <else>
+                <output expression="&quot;Цифр: &quot; &amp; ToString(count) &amp; &quot;, сумма: &quot; &amp; ToString(sum) &amp; &quot;, наоборот: &quot; &amp; ToString(reverse) &amp; &quot;, не палиндром&quot;" newline="True"/>
+              </else>
+            </if>
+          </else>
+        </if>
+        <output expression="&quot;Введите целое число (-1 для выхода):&quot;" newline="True"/>
+        <input variable="n"/>
+      </while>
+      <output expression="&quot;Программа завершена.&quot;" newline="True"/>
+    </body>
+  </function>
+</flowgorithm>
